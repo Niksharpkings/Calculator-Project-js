@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>calculator.project | Digital</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../workspace-shell.css">
+  <link rel="stylesheet" href="digital.css">
+  <script src="digital.js" defer></script>
+</head>
+<body class="workspace-body">
+  <header class="workspace-header"><a href="index.html">← Workspaces</a><h1>Digital</h1><p>BINARY ARITHMETIC · LOGIC GATES</p></header>
+  <main class="workspace-main">
+    <div class="tool-grid">
+      <section class="tool-card">
+        <h2>Binary arithmetic</h2>
+        <p>Unsigned binary integer operations with arbitrary-precision results.</p>
+        <label class="field">Operand A (binary)<input id="digital-a" value="1011" spellcheck="false"></label>
+        <label class="field">Operation<select id="digital-operation"><option value="add">Add</option><option value="subtract">Subtract</option><option value="multiply">Multiply</option><option value="divide">Divide</option></select></label>
+        <label class="field">Operand B (binary)<input id="digital-b" value="11" spellcheck="false"></label>
+        <button class="action" id="digital-calculate">Calculate</button>
+        <output class="output" id="digital-result" aria-live="polite">Result appears here.</output>
+      </section>
+      <section class="tool-card">
+        <h2>Two-input logic gate</h2>
+        <p>Evaluate common combinational gates for one-bit inputs.</p>
+        <div class="tool-grid">
+          <label class="field">Input A<select id="gate-a"><option value="0">0 / false</option><option value="1">1 / true</option></select></label>
+          <label class="field">Input B<select id="gate-b"><option value="0">0 / false</option><option value="1">1 / true</option></select></label>
+        </div>
+        <div class="tool-grid">
+          <button class="action gate" data-gate="AND">AND</button><button class="action gate" data-gate="OR">OR</button>
+          <button class="action gate" data-gate="XOR">XOR</button><button class="action gate" data-gate="NAND">NAND</button>
+          <button class="action gate" data-gate="NOR">NOR</button><button class="action gate" data-gate="XNOR">XNOR</button>
+        </div>
+        <output class="output" id="gate-result" aria-live="polite">Select a gate to see its output.</output>
+      </section>
+    </div>
+    <p class="workspace-note">These are arithmetic and truth-table helpers, not a hardware simulator.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>calculator.project | Multifunction Calculator</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="calculator.project home">
+        <span class="brand-mark">c</span>
+        <span>calculator<span class="brand-light">.project</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="tool-nav" aria-label="Calculator tools">
+        <button class="nav-item active" data-panel="scientific"><span class="nav-icon">∑</span>Scientific</button>
+        <button class="nav-item" data-panel="graph"><span class="nav-icon">⌁</span>Function plotter</button>
+        <button class="nav-item" data-panel="programmer"><span class="nav-icon">01</span>Programmer</button>
+        <button class="nav-item" data-panel="statistics"><span class="nav-icon">▥</span>Statistics</button>
+        <button class="nav-item" data-panel="matrices"><span class="nav-icon">▦</span>Matrices & complex</button>
+        <button class="nav-item" data-panel="geometry"><span class="nav-icon">△</span>Geometry & units</button>
+        <button class="nav-item" data-panel="finance"><span class="nav-icon">$</span>Finance</button>
+        <button class="nav-item" data-panel="discrete"><span class="nav-icon">∩</span>Discrete math</button>
+        <button class="nav-item" data-panel="numerical"><span class="nav-icon">∫</span>Numerical lab</button>
+        <button class="nav-item" data-panel="signals"><span class="nav-icon">∿</span>Signals & control</button>
+        <button class="nav-item" data-panel="security"><span class="nav-icon">⌑</span>Hash & encoding</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span>All calculations run locally</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>WORKSPACE</span><span class="crumb-divider">/</span><strong id="current-tool">Scientific</strong></div>
+        <div class="topbar-right"><a class="version-chip workspace-link" href="workspaces/index.html">WORKSPACES ↗</a><span class="privacy-chip"><span class="status-dot"></span> PRIVATE BY DESIGN</span><span class="version-chip">VANILLA JS</span></div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR MATHEMATICAL WORKBENCH</div>
+          <h1 id="page-title">Think beyond <span>numbers.</span></h1>
+          <p id="page-description">A focused collection of calculators for exploring, solving, and visualizing.</p>
+        </div>
+        <div class="date-card"><span class="date-icon">✳</span><div><strong>CALCULATOR.PROJECT</strong><small>NO CLOUD. NO DEPENDENCIES.</small></div></div>
+      </section>
+
+      <section class="panel active" id="panel-scientific" aria-labelledby="scientific-title">
+        <div class="section-heading">
+          <div><div class="eyebrow">01 / EXPRESSION ENGINE</div><h2 id="scientific-title">Scientific calculator</h2><p>Evaluate expressions, explore calculus, or find a numeric root.</p></div>
+          <label class="angle-toggle">ANGLE <select id="angle-mode" aria-label="Angle mode"><option value="rad">RAD</option><option value="deg">DEG</option></select></label>
+        </div>
+        <div class="scientific-layout">
+          <article class="card calculator-card">
+            <label class="field-label" for="expression">EXPRESSION</label>
+            <input id="expression" class="expression-input" value="sin(pi / 4) + 2^3" autocomplete="off" spellcheck="false">
+            <div class="hint">Use <code>pi</code>, <code>e</code>, <code>x</code>, parentheses, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>sqrt</code>, <code>ln</code>, <code>log</code>, <code>abs</code>, <code>floor</code>, <code>ceil</code>, <code>round</code>, <code>min</code>, <code>max</code>.</div>
+            <div class="button-row"><button class="button primary" id="calculate-expression">Calculate <span>↗</span></button><button class="button subtle" id="clear-expression">Clear</button></div>
+            <div class="result-box"><span class="result-label">RESULT</span><output id="expression-result">—</output></div>
+          </article>
+          <article class="card calculus-card">
+            <div class="card-title-row"><div><div class="eyebrow">NUMERICAL METHODS</div><h3>Calculus & equation solving</h3></div><span class="mini-icon">ƒx</span></div>
+            <div class="two-fields"><label class="field"><span>At x</span><input id="calc-x" type="number" value="2" step="any"></label><label class="field"><span>Lower bound a</span><input id="calc-a" type="number" value="0" step="any"></label></div>
+            <div class="two-fields"><label class="field"><span>Upper bound b</span><input id="calc-b" type="number" value="1" step="any"></label><label class="field"><span>Root search min</span><input id="root-min" type="number" value="-10" step="any"></label></div>
+            <label class="field"><span>Root search max</span><input id="root-max" type="number" value="10" step="any"></label>
+            <div class="button-row wrap"><button class="button secondary" id="differentiate">Derivative at x</button><button class="button secondary" id="integrate">Definite integral</button><button class="button secondary" id="solve-root">Find a root</button></div>
+            <output class="inline-result" id="calculus-result">Results use finite differences, Simpson's rule, and bisection.</output>
+          </article>
+          <article class="card">
+            <h3>Algebra equation solver</h3>
+            <p class="hint">Solve ax² + bx + c = 0, including complex roots, or a 2×2 linear system.</p>
+            <div class="three-fields">
+              <label class="field"><span>Coefficient a</span><input id="algebra-a" type="number" value="1" step="any"></label>
+              <label class="field"><span>Coefficient b</span><input id="algebra-b" type="number" value="-3" step="any"></label>
+              <label class="field"><span>Coefficient c</span><input id="algebra-c" type="number" value="2" step="any"></label>
+            </div>
+            <button class="button secondary" id="solve-polynomial">Solve polynomial</button>
+            <output class="inline-result code-output" id="polynomial-result">Roots appear here.</output>
+            <div class="divider"></div>
+            <p class="hint">Solve a₁x + b₁y = c₁ and a₂x + b₂y = c₂.</p>
+            <div class="three-fields">
+              <label class="field"><span>a₁</span><input id="linear-a1" type="number" value="2"></label>
+              <label class="field"><span>b₁</span><input id="linear-b1" type="number" value="1"></label>
+              <label class="field"><span>c₁</span><input id="linear-c1" type="number" value="5"></label>
+            </div>
+            <div class="three-fields">
+              <label class="field"><span>a₂</span><input id="linear-a2" type="number" value="1"></label>
+              <label class="field"><span>b₂</span><input id="linear-b2" type="number" value="-1"></label>
+              <label class="field"><span>c₂</span><input id="linear-c2" type="number" value="1"></label>
+            </div>
+            <button class="button secondary" id="solve-linear-system">Solve 2 × 2 system</button>
+            <output class="inline-result code-output" id="linear-system-result">Solution appears here.</output>
+          </article>
+        </div>
+        <div class="keypad card" aria-label="Calculator keypad">
+          <button data-insert="sin(">sin</button><button data-insert="cos(">cos</button><button data-insert="tan(">tan</button><button data-insert="sqrt(">√</button><button data-insert="pi">π</button>
+          <button data-insert="7">7</button><button data-insert="8">8</button><button data-insert="9">9</button><button data-insert="/">÷</button><button data-insert="^">xʸ</button>
+          <button data-insert="4">4</button><button data-insert="5">5</button><button data-insert="6">6</button><button data-insert="*">×</button><button data-insert="(">(</button>
+          <button data-insert="1">1</button><button data-insert="2">2</button><button data-insert="3">3</button><button data-insert="-">−</button><button data-insert=")">)</button>
+          <button data-insert="0">0</button><button data-insert=".">.</button><button data-insert="e">e</button><button data-insert="+">+</button><button data-insert="x">x</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-graph">
+        <div class="section-heading"><div><div class="eyebrow">02 / VISUAL EXPLORATION</div><h2>Function plotter</h2><p>Plot a real-valued expression of x on a responsive canvas.</p></div></div>
+        <article class="card">
+          <div class="graph-controls"><label class="field graph-expression"><span>f(x)</span><input id="graph-expression" value="sin(x)" spellcheck="false"></label><label class="field"><span>X min</span><input id="graph-min" type="number" value="-10" step="any"></label><label class="field"><span>X max</span><input id="graph-max" type="number" value="10" step="any"></label><button class="button primary" id="plot-function">Plot function</button></div>
+          <div class="graph-wrap"><canvas id="graph-canvas" aria-label="Graph of the entered function"></canvas></div>
+          <div class="graph-footer"><span><i class="legend-line"></i> f(x)</span><span id="graph-status">Enter an expression, then plot.</span></div>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-programmer">
+        <div class="section-heading"><div><div class="eyebrow">03 / BITS & BYTES</div><h2>Programmer workbench</h2><p>Convert integer values, perform bitwise operations, and inspect representations.</p></div></div>
+        <div class="grid-two">
+          <article class="card">
+            <h3>Base converter</h3>
+            <div class="two-fields"><label class="field"><span>Value</span><input id="base-value" value="255" spellcheck="false"></label><label class="field"><span>Input base</span><select id="input-base"><option value="2">Binary</option><option value="8">Octal</option><option value="10" selected>Decimal</option><option value="16">Hexadecimal</option></select></label></div>
+            <div class="button-row"><button class="button primary" id="convert-base">Convert</button></div>
+            <div class="base-results" id="base-results"></div>
+            <div class="divider"></div>
+            <div class="two-fields"><label class="field"><span>Bit width</span><select id="bit-width"><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label><label class="field"><span>Second operand (decimal)</span><input id="bit-operand" type="number" value="1" step="1"></label></div>
+            <div class="button-row wrap"><button class="button secondary bit-op" data-op="and">AND</button><button class="button secondary bit-op" data-op="or">OR</button><button class="button secondary bit-op" data-op="xor">XOR</button><button class="button secondary bit-op" data-op="not">NOT</button><button class="button secondary bit-op" data-op="add">Add</button><button class="button secondary bit-op" data-op="subtract">Subtract</button></div>
+            <output class="inline-result" id="bit-result">Bitwise result appears here.</output>
+          </article>
+          <article class="card">
+            <h3>Binary codes & text</h3>
+            <div class="two-fields"><label class="field"><span>Unsigned integer</span><input id="code-value" type="number" value="42" step="1"></label><label class="field"><span>Code</span><select id="code-type"><option value="gray">Gray code</option><option value="bcd">BCD</option><option value="excess3">Excess-3</option><option value="complement">1's & 2's complement</option></select></label></div>
+            <button class="button secondary" id="encode-value">Encode value</button><output class="inline-result" id="code-result">Choose a code to inspect the representation.</output>
+            <div class="divider"></div>
+            <label class="field"><span>Text to inspect (Unicode code points and UTF-8 bytes)</span><input id="text-value" value="calculator λ" spellcheck="false"></label>
+            <button class="button secondary" id="inspect-text">Inspect text</button>
+            <output class="inline-result code-output" id="text-result">Text encoding details appear here.</output>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-statistics">
+        <div class="section-heading"><div><div class="eyebrow">04 / DATA & PROBABILITY</div><h2>Statistics studio</h2><p>Summarize a dataset and compute common probability and combinatorics values.</p></div></div>
+        <div class="grid-two">
+          <article class="card"><h3>Descriptive statistics</h3><label class="field"><span>Numbers (comma, space, or newline separated)</span><textarea id="dataset" rows="4">4, 7, 7, 9, 12, 16, 20</textarea></label><button class="button primary" id="analyze-data">Analyze dataset</button><div class="stat-grid" id="stats-output"></div><div class="divider"></div><h3>Vector & AI math</h3><p class="hint">Basic numerical building blocks for vector comparison and classification; not an AI model.</p><div class="two-fields"><label class="field"><span>Vector A</span><input id="vector-a" value="1, 2, 3"></label><label class="field"><span>Vector B</span><input id="vector-b" value="3, 2, 1"></label></div><button class="button secondary" id="analyze-vectors">Dot product, distance, cosine & softmax</button><output class="inline-result code-output" id="vector-result">Vector metrics appear here.</output></article>
+          <article class="card"><h3>Combinatorics & binomial probability</h3><div class="three-fields"><label class="field"><span>n</span><input id="prob-n" type="number" value="10" min="0"></label><label class="field"><span>r / successes k</span><input id="prob-r" type="number" value="3" min="0"></label><label class="field"><span>p</span><input id="prob-p" type="number" value="0.5" min="0" max="1" step="any"></label></div><button class="button primary" id="calculate-probability">Calculate</button><output class="inline-result" id="probability-result"></output><div class="hint">Reports nCr and P(X = k) for X ~ Binomial(n, p). Uses exact BigInt for combinations.</div></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-matrices">
+        <div class="section-heading"><div><div class="eyebrow">05 / LINEAR ALGEBRA</div><h2>Matrices & complex numbers</h2><p>Small dense matrix operations and complex arithmetic with real inputs.</p></div></div>
+        <div class="grid-two">
+          <article class="card"><h3>Matrix calculator</h3><div class="matrix-inputs"><label class="field"><span>Matrix A (rows separated by newlines)</span><textarea id="matrix-a" rows="3">1, 2
+3, 4</textarea></label><label class="field"><span>Matrix B</span><textarea id="matrix-b" rows="3">5, 6
+7, 8</textarea></label></div><div class="button-row wrap"><button class="button secondary matrix-op" data-op="add">A + B</button><button class="button secondary matrix-op" data-op="multiply">A × B</button><button class="button secondary matrix-op" data-op="determinant">det(A)</button><button class="button secondary matrix-op" data-op="inverse">A⁻¹</button><button class="button secondary matrix-op" data-op="transpose">transpose(A)</button></div><output class="inline-result code-output" id="matrix-result">Matrix output appears here.</output></article>
+          <article class="card"><h3>Complex arithmetic</h3><div class="two-fields"><label class="field"><span>Real part z₁</span><input id="complex-a-real" type="number" value="3" step="any"></label><label class="field"><span>Imaginary part z₁</span><input id="complex-a-imag" type="number" value="2" step="any"></label></div><div class="two-fields"><label class="field"><span>Real part z₂</span><input id="complex-b-real" type="number" value="1" step="any"></label><label class="field"><span>Imaginary part z₂</span><input id="complex-b-imag" type="number" value="-4" step="any"></label></div><label class="field"><span>Operation</span><select id="complex-op"><option value="add">Addition</option><option value="subtract">Subtraction</option><option value="multiply">Multiplication</option><option value="divide">Division</option></select></label><button class="button primary" id="calculate-complex">Calculate</button><output class="inline-result" id="complex-result">Result appears here.</output></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-geometry">
+        <div class="section-heading"><div><div class="eyebrow">06 / MEASUREMENT</div><h2>Geometry & unit conversions</h2><p>Common 2D and 3D measurements plus everyday length, mass, and temperature conversions.</p></div></div>
+        <div class="grid-two">
+          <article class="card"><h3>Shape calculator</h3><div class="two-fields"><label class="field"><span>Shape</span><select id="shape-type"><option value="circle">Circle</option><option value="rectangle">Rectangle</option><option value="triangle">Triangle (sides)</option><option value="sphere">Sphere</option><option value="cylinder">Cylinder</option></select></label><label class="field"><span>Dimension A / radius</span><input id="shape-a" type="number" value="5" min="0" step="any"></label></div><div class="two-fields"><label class="field"><span>Dimension B / side</span><input id="shape-b" type="number" value="4" min="0" step="any"></label><label class="field"><span>Dimension C / height</span><input id="shape-c" type="number" value="3" min="0" step="any"></label></div><button class="button primary" id="calculate-shape">Calculate measurements</button><output class="inline-result" id="shape-result"></output></article>
+          <article class="card"><h3>Unit converter</h3><div class="two-fields"><label class="field"><span>Category</span><select id="unit-category"><option value="length">Length</option><option value="mass">Mass</option><option value="temperature">Temperature</option><option value="time">Time</option><option value="volume">Volume</option></select></label><label class="field"><span>Value</span><input id="unit-value" type="number" value="1" step="any"></label></div><div class="two-fields"><label class="field"><span>From</span><select id="unit-from"></select></label><label class="field"><span>To</span><select id="unit-to"></select></label></div><button class="button primary" id="convert-unit">Convert units</button><output class="inline-result" id="unit-result"></output></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-finance">
+        <div class="section-heading"><div><div class="eyebrow">07 / MONEY & TIME</div><h2>Financial calculators</h2><p>Estimate compound growth and fixed-rate loan payments. Results are illustrative, not financial advice.</p></div></div>
+        <div class="grid-two">
+          <article class="card"><h3>Compound growth</h3><div class="two-fields"><label class="field"><span>Initial amount</span><input id="growth-principal" type="number" value="10000" min="0" step="any"></label><label class="field"><span>Annual rate (%)</span><input id="growth-rate" type="number" value="6" step="any"></label></div><div class="two-fields"><label class="field"><span>Years</span><input id="growth-years" type="number" value="10" min="0" step="any"></label><label class="field"><span>Compounds / year</span><select id="growth-frequency"><option value="1">Annually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></label></div><button class="button primary" id="calculate-growth">Calculate growth</button><output class="inline-result" id="growth-result"></output></article>
+          <article class="card"><h3>Loan payment</h3><div class="two-fields"><label class="field"><span>Loan principal</span><input id="loan-principal" type="number" value="250000" min="0" step="any"></label><label class="field"><span>Annual rate (%)</span><input id="loan-rate" type="number" value="5.5" min="0" step="any"></label></div><div class="two-fields"><label class="field"><span>Term (years)</span><input id="loan-years" type="number" value="30" min="1" step="1"></label><label class="field"><span>Payments per year</span><select id="loan-frequency"><option value="12" selected>Monthly</option><option value="26">Biweekly</option><option value="52">Weekly</option></select></label></div><button class="button primary" id="calculate-loan">Estimate payment</button><output class="inline-result" id="loan-result"></output></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-discrete">
+        <div class="section-heading"><div><div class="eyebrow">08 / LOGIC & STRUCTURES</div><h2>Discrete mathematics</h2><p>Set operations, number theory, propositional logic, and a 2×2 game payoff check.</p></div></div>
+        <div class="grid-two">
+          <article class="card"><h3>Sets & number theory</h3><div class="two-fields"><label class="field"><span>Set A</span><input id="set-a" value="1, 2, 3, 5" spellcheck="false"></label><label class="field"><span>Set B</span><input id="set-b" value="2, 3, 4, 6" spellcheck="false"></label></div><div class="button-row wrap"><button class="button secondary set-op" data-op="union">Union</button><button class="button secondary set-op" data-op="intersection">Intersection</button><button class="button secondary set-op" data-op="difference">A − B</button></div><output class="inline-result code-output" id="set-result">Set output appears here.</output><div class="divider"></div><h4>Number theory</h4><div class="two-fields"><label class="field"><span>Integer a</span><input id="gcd-a" value="48" inputmode="numeric"></label><label class="field"><span>Integer b</span><input id="gcd-b" value="18" inputmode="numeric"></label></div><button class="button secondary" id="number-theory">gcd, lcm, primality</button><output class="inline-result code-output" id="number-result"></output><div class="divider"></div><label class="field"><span>Modular exponent: base^exponent mod modulus</span><div class="three-fields"><input id="mod-base" type="number" value="7"><input id="mod-exponent" type="number" value="128"><input id="mod-modulus" type="number" value="13"></div></label><button class="button secondary" id="modular-power">Calculate modular power</button><output class="inline-result" id="mod-result"></output></article>
+          <article class="card"><h3>Logic & game theory</h3><div class="two-fields"><label class="field"><span>Proposition p</span><select id="logic-p"><option value="true">True</option><option value="false">False</option></select></label><label class="field"><span>Proposition q</span><select id="logic-q"><option value="true">True</option><option value="false">False</option></select></label></div><button class="button secondary" id="evaluate-logic">Evaluate truth values</button><output class="inline-result" id="logic-result"></output><button class="button secondary" id="truth-table">Show 2-variable truth table</button><output class="inline-result code-output" id="truth-table-result">Truth table appears here.</output><div class="divider"></div><h4>2 × 2 symmetric payoff matrix</h4><p class="hint">Enter row-player payoffs; both players receive the same payoff in the symmetric game.</p><div class="two-fields"><label class="field"><span>Both cooperate (R)</span><input id="payoff-r" type="number" value="3" step="any"></label><label class="field"><span>Defect vs cooperate (T)</span><input id="payoff-t" type="number" value="5" step="any"></label></div><div class="two-fields"><label class="field"><span>Cooperate vs defect (S)</span><input id="payoff-s" type="number" value="0" step="any"></label><label class="field"><span>Both defect (P)</span><input id="payoff-p" type="number" value="1" step="any"></label></div><button class="button secondary" id="analyze-game">Find pure Nash equilibria</button><output class="inline-result" id="game-result"></output></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-numerical">
+        <div class="section-heading"><div><div class="eyebrow">09 / APPROXIMATION</div><h2>Numerical methods lab</h2><p>Approximate a first-order ODE with RK4 and find an extremum over an interval.</p></div></div>
+        <div class="grid-two">
+          <article class="card"><h3>Initial-value problem</h3><p class="hint">Solve y′ = f(x,y), y(x₀) = y₀. Use x and y in the expression.</p><label class="field"><span>f(x, y)</span><input id="ode-function" value="x + y" spellcheck="false"></label><div class="three-fields"><label class="field"><span>x₀</span><input id="ode-x0" type="number" value="0" step="any"></label><label class="field"><span>y₀</span><input id="ode-y0" type="number" value="1" step="any"></label><label class="field"><span>End x</span><input id="ode-end" type="number" value="1" step="any"></label></div><button class="button primary" id="solve-ode">Run RK4</button><output class="inline-result" id="ode-result"></output></article>
+          <article class="card"><h3>One-dimensional optimization</h3><p class="hint">Golden-section search for a local minimum of f(x) within the selected interval.</p><label class="field"><span>f(x)</span><input id="opt-function" value="(x - 2)^2 + 1" spellcheck="false"></label><div class="two-fields"><label class="field"><span>Interval min</span><input id="opt-min" type="number" value="-5" step="any"></label><label class="field"><span>Interval max</span><input id="opt-max" type="number" value="5" step="any"></label></div><button class="button primary" id="optimize-function">Find minimum</button><output class="inline-result" id="optimization-result"></output></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-signals">
+        <div class="section-heading"><div><div class="eyebrow">10 / DYNAMIC SYSTEMS</div><h2>Signals & control</h2><p>Generate sampled signals, inspect their discrete spectrum, and estimate a first-order step response.</p></div></div>
+        <div class="grid-two">
+          <article class="card"><h3>Signal sampler & spectrum</h3><div class="two-fields"><label class="field"><span>Signal</span><select id="signal-type"><option value="sine">Sine wave</option><option value="square">Square wave</option><option value="saw">Sawtooth wave</option></select></label><label class="field"><span>Frequency (Hz)</span><input id="signal-frequency" type="number" value="2" min="0" step="any"></label></div><div class="two-fields"><label class="field"><span>Sample rate (Hz)</span><input id="sample-rate" type="number" value="64" min="1" step="any"></label><label class="field"><span>Samples (max 256)</span><input id="sample-count" type="number" value="64" min="8" max="256" step="1"></label></div><button class="button primary" id="analyze-signal">Analyze signal</button><canvas class="signal-canvas" id="signal-canvas" aria-label="Sampled signal graph"></canvas><output class="inline-result" id="signal-result"></output></article>
+          <article class="card"><h3>First-order system step response</h3><p class="hint">For G(s) = K / (τs + 1), y(t) = K(1 − e<sup>−t/τ</sup>) for a unit step.</p><div class="two-fields"><label class="field"><span>Gain K</span><input id="system-gain" type="number" value="2" step="any"></label><label class="field"><span>Time constant τ (s)</span><input id="system-tau" type="number" value="1.5" min="0.0001" step="any"></label></div><div class="two-fields"><label class="field"><span>Time t (s)</span><input id="system-time" type="number" value="3" min="0" step="any"></label><label class="field"><span>Input step amplitude</span><input id="system-step" type="number" value="1" step="any"></label></div><button class="button primary" id="calculate-system">Calculate response</button><output class="inline-result" id="system-result"></output></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-security">
+        <div class="section-heading"><div><div class="eyebrow">11 / ENCODING & INTEGRITY</div><h2>Hash & encoding tools</h2><p>Generate a SHA-256 digest locally and inspect standard Unicode representations.</p></div></div>
+        <div class="grid-two">
+          <article class="card"><h3>SHA-256 digest</h3><label class="field"><span>Text to hash</span><textarea id="hash-input" rows="4">hello calculator</textarea></label><button class="button primary" id="hash-text">Generate SHA-256</button><output class="inline-result code-output" id="hash-result">Digest appears here.</output><p class="hint">Web Crypto requires a secure context (HTTPS or localhost).</p><div class="divider"></div><h3>Password-based encryption</h3><p class="hint">AES-256-GCM with PBKDF2-SHA-256 (210,000 iterations). The passphrase and plaintext stay in this browser session.</p><label class="field"><span>Passphrase (use a strong, unique value)</span><input id="crypto-password" type="password" autocomplete="new-password"></label><label class="field"><span>Plaintext to encrypt / encrypted package to decrypt</span><textarea id="crypto-input" rows="3" spellcheck="false"></textarea></label><div class="button-row wrap"><button class="button secondary" id="encrypt-text">Encrypt</button><button class="button secondary" id="decrypt-text">Decrypt package</button></div><output class="inline-result code-output" id="crypto-result">Encrypted packages contain their salt and nonce. Keep your passphrase safe.</output></article>
+          <article class="card"><h3>Unicode code point inspector</h3><label class="field"><span>Text</span><input id="unicode-input" value="Aλ🙂" spellcheck="false"></label><button class="button secondary" id="inspect-unicode">Inspect code points</button><output class="inline-result code-output" id="unicode-result">Code points appear here.</output><p class="hint">Includes UTF-8 bytes, UTF-16 code units, and UTF-32 big-/little-endian code units. Legacy UTF-7, UTF-1, and EBCDIC are not supported as safe general-purpose browser encodings.</p></article>
+        </div>
+      </section>
+
+      <footer class="footer"><span>CALCULATOR.PROJECT <span class="footer-separator">•</span> BUILT FOR CURIOSITY</span><span>Calculations are approximations where noted.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
