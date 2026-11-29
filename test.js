@@ -1,0 +1,16 @@
+const assert = require('assert');
+const C = require('./calc.js');
+const close = (a, b) => assert(Math.abs(a - b) < 1e-4, a + ' vs ' + b);
+close(C.evaluate('2*(3+4)^2/7'), 14);
+close(C.evaluate('-2^2'), -4);
+close(C.evaluate('2x+1', 3), 7);
+close(C.evaluate('5!'), 120);
+close(C.derivative(C.compile('x^3'), 2), 12);
+close(C.integrate(C.compile('x^2'), 0, 3), 9);
+close(C.findRoots(C.compile('x^2-4'), -5, 5)[1], 2);
+assert.strictEqual(C.binaryOp('1011', '+', '110').toString(2), '10001');
+assert.strictEqual(C.convertAll('FF', 16).decimal, '255');
+assert.strictEqual(C.convertAll('255', 10).octal, '377');
+assert.throws(() => C.parseBase('102', 2));
+assert.throws(() => C.evaluate('2+'));
+console.log('all tests passed');

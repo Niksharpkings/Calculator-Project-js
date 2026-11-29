@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphing Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Multifunction Graphing Calculator</h1>
+  <nav id="tabs">
+    <button data-tab="algebra" class="active">Algebra &amp; Graph</button>
+    <button data-tab="calculus">Calculus</button>
+    <button data-tab="binary">Binary Arithmetic</button>
+    <button data-tab="convert">Base Converter</button>
+  </nav>
+
+  <section id="algebra" class="panel active">
+    <label>Evaluate expression (use x, pi, e, sin, cos, tan, asin, acos, atan, sqrt, cbrt, ln, log, exp, abs, floor, ceil, round, fact, ^)
+      <input id="expr" value="2*(3+4)^2/7" spellcheck="false"></label>
+    <label>x = <input id="xval" value="1" size="8"></label>
+    <button id="evalBtn">Evaluate</button>
+    <button id="solveBtn">Find roots of f(x) = 0 in view</button>
+    <div class="out" id="algOut"></div>
+    <h2>Quadratic ax² + bx + c = 0</h2>
+    <input id="qa" value="1" size="5"> <input id="qb" value="-3" size="5"> <input id="qc" value="2" size="5">
+    <button id="quadBtn">Solve</button>
+    <div class="out" id="quadOut"></div>
+    <h2>Graph</h2>
+    <label>f1(x) = <input id="f1" value="sin(x)" spellcheck="false"></label>
+    <label>f2(x) = <input id="f2" value="x^2/10" spellcheck="false"></label>
+    <label>f3(x) = <input id="f3" value="" spellcheck="false"></label>
+    <button id="plotBtn">Plot</button>
+    <button id="resetBtn">Reset view</button>
+    <canvas id="graph" width="800" height="480"></canvas>
+    <p class="hint">Drag to pan, mouse wheel to zoom. <span id="coords"></span></p>
+    <div class="out" id="graphOut"></div>
+  </section>
+
+  <section id="calculus" class="panel">
+    <label>f(x) = <input id="cf" value="x^3 - 2*x" spellcheck="false"></label>
+    <label>at x = <input id="cx" value="2" size="8"></label>
+    <button id="derBtn">Derivative f'(x)</button>
+    <button id="der2Btn">Second derivative f''(x)</button>
+    <br>
+    <label>from a = <input id="ca" value="0" size="8"></label>
+    <label>to b = <input id="cb" value="3" size="8"></label>
+    <button id="intBtn">Definite integral</button>
+    <button id="limBtn">Limit x → a</button>
+    <div class="out" id="calcOut"></div>
+  </section>
+
+  <section id="binary" class="panel">
+    <label>A (binary) <input id="ba" value="1011" spellcheck="false"></label>
+    <label>B (binary) <input id="bb" value="110" spellcheck="false"></label>
+    <div>
+      <button data-op="+">A + B</button><button data-op="-">A − B</button>
+      <button data-op="*">A × B</button><button data-op="/">A ÷ B</button>
+      <button data-op="%">A mod B</button>
+      <button data-op="&amp;">AND</button><button data-op="|">OR</button>
+      <button data-op="^">XOR</button><button data-op="&lt;&lt;">A &lt;&lt; B</button>
+      <button data-op="&gt;&gt;">A &gt;&gt; B</button><button data-op="~">NOT A</button>
+    </div>
+    <div class="out" id="binOut"></div>
+  </section>
+
+  <section id="convert" class="panel">
+    <label>Value <input id="cv" value="255" spellcheck="false"></label>
+    <label>From base
+      <select id="cbase"><option value="2">Binary</option><option value="8">Octal</option>
+      <option value="10" selected>Decimal</option><option value="16">Hexadecimal</option></select></label>
+    <button id="convBtn">Convert</button>
+    <div class="out" id="convOut"></div>
+  </section>
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
