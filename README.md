@@ -2,6 +2,14 @@
 
 A dependency-free, browser-based mathematics workbench built with vanilla HTML, CSS, and JavaScript.
 
+## Github pages:
+
+https://niksharpkings.github.io/Calculator-Project-js
+
+## Github Repo:
+
+https://github.com/Niksharpkings/Calculator-Project-js
+
 ## Run it
 
 Open `index.html` in a modern browser, or open `workspaces/index.html` to launch a focused standalone workspace page. No build step, package installation, external font, or server-side service is required. SHA-256 and password-based encryption use the browser Web Crypto API and require HTTPS or localhost.
