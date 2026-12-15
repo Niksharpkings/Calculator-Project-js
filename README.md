@@ -4,7 +4,7 @@ A dependency-free, browser-based mathematics workbench built with vanilla HTML, 
 
 ## Github pages:
 
-https://niksharpkings.github.io/Calculator-Project-js
+niksharpkings.github.io/Calculator-Project-js
 
 ## Github Repo:
 
